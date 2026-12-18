@@ -24,6 +24,7 @@ TOP.tb_torv_soc.dut.u_cpu.u_core.forward_b[1:0]
 @200
 -Hazard unit
 @28
+TOP.tb_torv_soc.dut.u_cpu.u_core.u_hz.load_use
 TOP.tb_torv_soc.dut.u_cpu.u_core.stall_pc_h
 TOP.tb_torv_soc.dut.u_cpu.u_core.stall_if_id
 TOP.tb_torv_soc.dut.u_cpu.u_core.bubble_id_ex

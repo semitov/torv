@@ -83,6 +83,7 @@ source scripts/env.sh
    | `if_id_pc`, `if_id_inst` | Instruction in ID |
    | `id_ex_pc` | Instruction in EX |
    | `forward_a`, `forward_b` | Operand source in EX: `0` register file, `1` MEM/WB, `2` EX/MEM |
+   | `load_use` | Load-use hazard detected (internal signal of the hazard unit, in `u_hz`) |
    | `stall_pc_h`, `stall_if_id`, `bubble_id_ex` | Hazard unit outputs (`stall_pc_h` is the hazard unit's `stall_pc` output inside `torv_core`) |
    | `flush` | Taken branch or jump in EX |
    | `mem_wb_rd`, `mem_wb_result` | What is written back |

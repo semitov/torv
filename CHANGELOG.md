@@ -14,6 +14,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions from 
 - `scripts/lint.sh`: Verilator lint of the hardened block (`torv_cpu`), used by CI.
 - GitHub Actions CI (`lint`, `regress`), `CONTRIBUTING.md`, `CODEOWNERS`, issue and PR templates.
 
+### Fixed
+- `scripts/open_gtkwave.sh --save`: the Lab 1 save file showed no signals with newer Verilator
+  versions, whose VCD has no `TOP` scope. The script now adapts the signal paths to the VCD.
+
 ## [0.8.0]
 
 ### Changed

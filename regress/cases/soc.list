@@ -9,6 +9,7 @@ shift_edges  asm      tests/core/asm/shift_edges.S 5000
 jump         asm      tests/core/asm/jump.S        5000
 flush        asm      tests/core/asm/flush.S       5000
 x0           asm      tests/core/asm/x0.S          5000
+x0_fwd       asm      tests/core/asm/x0_fwd.S      5000
 bypass       asm      tests/core/asm/bypass.S      8000
 muldiv       asm      tests/core/asm/muldiv.S      20000
 muldiv_stall asm      tests/core/asm/muldiv_stall.S 30000

@@ -111,6 +111,14 @@ if [[ -n "$SAVE" ]]; then
     echo "ERROR: save file not found: $SAVE" >&2
     exit 1
   fi
+  # Verilator 5.020 puts everything under a TOP scope in the VCD; newer versions (seen with
+  # 5.054) start at the testbench. Save files use TOP.*, so drop the prefix when the VCD has none.
+  top_scope="$(awk '$1 == "$scope" { print $3; exit }' "$VCD")"
+  if [[ "$top_scope" != TOP ]] && grep -q '^TOP\.' "$SAVE"; then
+    adapted="${VCD%.vcd}.gtkw"
+    sed 's/^TOP\.//' "$SAVE" > "$adapted"
+    SAVE="$adapted"
+  fi
   echo "Opening: $VCD with $SAVE"
   exec "$GTKWAVE" "$VCD" "$SAVE"
 fi

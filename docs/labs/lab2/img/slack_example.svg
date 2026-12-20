@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="308" viewBox="0 0 880 308" font-family="Helvetica,Arial,sans-serif" font-size="15">
+  <style>
+    .bg{fill:#fcfcfb}.t{fill:#0b0b0b}.s{fill:#52514e}.st{fill:#f1f0ec}
+    .u{fill:#ffffff;stroke:#52514e;stroke-width:1.4}
+    .w{stroke:#52514e;stroke-width:1.8;fill:none}.g{stroke:#a3a29c;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+    .b1{fill:#dcebfb;stroke:#2a78d6;stroke-width:1.4}.l1{stroke:#2a78d6;stroke-width:2.4;fill:none}.x1{fill:#1d5fb0}
+    .b2{fill:#fde7dc;stroke:#eb6834;stroke-width:1.4}.l2{stroke:#eb6834;stroke-width:2.4;fill:none}.x2{fill:#b5461a}
+    .b3{fill:#dff5ea;stroke:#1baf7a;stroke-width:1.4}.l3{stroke:#1baf7a;stroke-width:2.4;fill:none}.x3{fill:#0f7a53}
+    .b4{fill:#e8e5fb;stroke:#6250d6;stroke-width:1.4}.l4{stroke:#6250d6;stroke-width:2.4;fill:none}.x4{fill:#5140c0}
+    .m1{fill:#2a78d6}.m2{fill:#eb6834}.m3{fill:#1baf7a}.m4{fill:#6250d6}.m0{fill:#52514e}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#1a1a19}.t{fill:#f0efec}.s{fill:#c3c2b7}.st{fill:#242423}
+      .u{fill:#2c2c2a;stroke:#c3c2b7}.w{stroke:#c3c2b7}.g{stroke:#77766f}.m0{fill:#c3c2b7}
+      .b1{fill:#16304d}.x1{fill:#7db3f0}.b2{fill:#45230f}.x2{fill:#f29a73}
+      .b3{fill:#14332a}.x3{fill:#5fd0a4}.b4{fill:#2a2550}.x4{fill:#aaa0f2}
+    }
+  </style>
+  <defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m4" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="bg" width="880" height="308" rx="8"/>
+  <rect class="u" x="40" y="40" width="56" height="76" rx="3"/><text class="t" x="68" y="64" text-anchor="middle" font-weight="bold">FF1</text><text class="s" x="49" y="83" text-anchor="middle" font-size="12">D</text><text class="s" x="87" y="83" text-anchor="middle" font-size="12">Q</text><path class="w" d="M60,116 L68,104 L76,116"/>
+  <rect class="u" x="40" y="176" width="56" height="76" rx="3"/><text class="t" x="68" y="200" text-anchor="middle" font-weight="bold">FF2</text><text class="s" x="49" y="219" text-anchor="middle" font-size="12">D</text><text class="s" x="87" y="219" text-anchor="middle" font-size="12">Q</text><path class="w" d="M60,252 L68,240 L76,252"/>
+  <rect class="u" x="700" y="108" width="56" height="76" rx="3"/><text class="t" x="728" y="132" text-anchor="middle" font-weight="bold">FF3</text><text class="s" x="709" y="151" text-anchor="middle" font-size="12">D</text><text class="s" x="747" y="151" text-anchor="middle" font-size="12">Q</text><path class="w" d="M720,184 L728,172 L736,184"/>
+  <rect class="b2" x="230" y="48" width="110" height="60" rx="6"/><text class="t" x="285.0" y="83.0" text-anchor="middle"></text>
+  <rect class="u" x="230" y="184" width="110" height="60" rx="6"/><text class="t" x="285.0" y="219.0" text-anchor="middle"></text>
+  <rect class="b2" x="460" y="116" width="110" height="60" rx="6"/><text class="t" x="515.0" y="151.0" text-anchor="middle"></text>
+  <text class="t" x="285" y="74" text-anchor="middle" font-weight="bold">gate A</text>
+  <text class="s" x="285" y="94" text-anchor="middle">0.5 ns</text>
+  <text class="t" x="285" y="210" text-anchor="middle" font-weight="bold">gate B</text>
+  <text class="s" x="285" y="230" text-anchor="middle">0.4 ns</text>
+  <text class="t" x="515" y="142" text-anchor="middle" font-weight="bold">gate C</text>
+  <text class="s" x="515" y="162" text-anchor="middle">0.6 ns</text>
+  <path class="l2" d="M96,78 L230,78" marker-end="url(#a2)"/>
+  <path class="w" d="M96,214 L230,214" marker-end="url(#a0)"/>
+  <path class="l2" d="M340,78 H400 V134 H460" marker-end="url(#a2)"/>
+  <path class="w" d="M340,214 H400 V158 H460" marker-end="url(#a0)"/>
+  <path class="l2" d="M570,146 L700,146" marker-end="url(#a2)"/>
+  <text class="x2" x="163" y="68" text-anchor="middle" font-weight="bold">0.3</text>
+  <text class="s" x="163" y="204" text-anchor="middle" font-weight="bold">0.3</text>
+  <text class="x2" x="372" y="68" text-anchor="middle" font-weight="bold">0.8</text>
+  <text class="s" x="372" y="204" text-anchor="middle" font-weight="bold">0.7</text>
+  <text class="x2" x="635" y="136" text-anchor="middle" font-weight="bold">1.4</text>
+  <text class="s" x="728" y="212" text-anchor="middle">required 1.7</text>
+  <text class="x3" x="728" y="234" text-anchor="middle" font-weight="bold">slack +0.3</text>
+  <text class="s" x="40" y="290" text-anchor="start" font-size="14">Numbers on the wires: latest arrival time in ns. Orange: the critical path.</text>
+</svg>

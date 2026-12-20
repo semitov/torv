@@ -6,7 +6,8 @@ Background for [Lab 2](../lab2_synth.md). If you already know setup, hold and sl
 ## 1. What static timing analysis does
 
 A chip works at a given clock if every signal arrives in time, at every flip-flop, for every input.
-Simulation cannot prove that: it only checks the inputs you tried. **Static timing analysis (STA)**
+Simulation cannot prove that: it only checks the inputs you tried, and our Lab 1 simulation has no gate
+delays at all. **Static timing analysis (STA)**
 simulates nothing. It adds up the delays along every path of the netlist and compares the result
 with a limit.
 
@@ -26,18 +27,9 @@ That is what Lab 1 was for.
 STA cuts the design into paths. A path starts at a flip-flop or an input port, goes through
 combinational logic, and ends at the next flip-flop or an output port. So there are four kinds:
 
-```text
-              ┌───────────────────── our block ──────────────────────┐
-              │            ┌────┐              ┌────┐                │
-  input ──────┼─► logic ──►│ FF ├──► logic ───►│ FF ├──► logic ──────┼─► output
-              │  in→reg    └────┘   reg→reg    └────┘   reg→out      │
-              │                                                      │
-  input ──────┼────────────────────► logic ──────────────────────────┼─► output
-              │                     in→out                           │
-              └──────────────────────────────────────────────────────┘
-```
+![The four kinds of timing paths: input to flip-flop, flip-flop to flip-flop, flip-flop to output, input to output](img/paths.svg)
 
-The path with the smallest slack (§4) is the **critical path**. It limits the clock.
+The path with the smallest setup slack (§4) is the **critical path**. It limits the clock.
 
 **Where the delay comes from.** The delay of a cell is not a fixed number. It depends on:
 
@@ -53,42 +45,36 @@ placement nobody knows how long they are.
 A flip-flop copies its input D at the clock edge. D must be stable for a short time before the edge
 (**setup time**) and after it (**hold time**).
 
-```text
-  clock   ____|‾‾‾‾‾‾|______|‾‾‾‾‾‾|____
-              ^             ^
-           launch        capture
-           (edge 1)      (edge 2)
-
-  D       ‾‾‾‾‾‾‾‾‾‾\__/‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-            old data  │   new data
-                      └─ must be stable before edge 2 (setup),
-                         and must not arrive too soon after edge 1 (hold)
-```
+![Clock and data waveform with the setup window before edge 2 and the hold window after edge 1](img/setup_hold.svg)
 
 | | Setup | Hold |
 |---|---|---|
 | Question | Is the **slowest** path fast enough? | Is the **fastest** path slow enough? |
 | Compared with | The **next** clock edge | The **same** clock edge |
 | Also called | max delay analysis, `max.rpt` | min delay analysis, `min.rpt` |
-| If it fails | The chip still works with a slower clock | The chip does not work at any clock |
+| If it fails | A slower clock helps | A slower clock does not help |
 
-That last row is why a hold violation is never accepted at tapeout.
+So you can escape from a setup violation by lowering the frequency, but not from a hold violation: it
+must be fixed before tapeout.
+
+In the figure, the old data must stay until the hold window is over, and the new data must be there
+before the setup window begins. (Uncertainty, §5, is left out.)
 
 ## 4. Arrival, required, slack
 
 - **Arrival time:** when the signal really gets there. Go forward and add the delays. If a cell has
   several inputs, setup takes the **latest** one.
 - **Required time:** the latest moment that is still fine. For a flip-flop:
-  period − setup time − uncertainty.
+  period − setup time − uncertainty. (This is for an ideal clock, §5. At an output port, the output
+  delay replaces the setup time.)
 - **Slack = required − arrival** (for setup). Positive: time left. Negative: too late.
 
 A small example (these numbers are invented, not from TORV). Period 2.0 ns, setup time 0.2 ns, uncertainty 0.1 ns:
 
-```text
-  FF1 ──(0.3)──► gate A (0.5) ──┐
-                                ├──► gate C (0.6) ──► FF3
-  FF2 ──(0.3)──► gate B (0.4) ──┘
-```
+![Example circuit: FF1 and FF2 drive gates A and B, both drive gate C, which drives FF3](img/slack_example.svg)
+
+The 0.3 ns is the delay of the flip-flop itself, from the clock edge to its output Q (**clock to Q**).
+It is part of the path.
 
 | Step | Calculation | ns |
 |------|-------------|----|
@@ -99,16 +85,18 @@ A small example (these numbers are invented, not from TORV). Period 2.0 ns, setu
 | **Slack** | 1.7 − 1.4 | **+0.3** |
 
 The critical path is FF1 → A → C → FF3. Making B faster changes nothing. Now make the period 1.6 ns:
-the arrival stays 1.4, the required time becomes 1.3, and the slack is **−0.1 ns**, a violation.
+if the netlist is the same, the arrival stays 1.4, the required time becomes 1.3, and the slack is
+**−0.1 ns**, a violation.
 
 For **hold** it is the other way round: take the **earliest** arrival, and
-slack = arrival − (hold time + uncertainty).
+slack = arrival − (hold time + uncertainty). The hold time in the library can be negative; that is normal.
 
 Two numbers summarise a whole design:
 
-- **WNS** (worst negative slack): how bad is the worst path?
-- **TNS** (total negative slack): the sum over all endpoints that fail. A bad WNS with a small TNS is
-  one local problem. A large TNS means that many paths are too slow.
+- **WNS** (worst negative slack): the slack of the worst path if it is negative, otherwise 0.
+  **WS** (worst slack) is the same, but it can be positive. `make qor` prints WS.
+- **TNS** (total negative slack): the sum over all endpoints that fail. TNS close to WNS: one or a few
+  endpoints fail. TNS much larger than WNS: many endpoints fail.
 
 ## 5. The clock and the corners
 
@@ -131,17 +119,16 @@ These are the important lines of `librelane/constraints.sdc`:
 | `set_input_delay -max 2.0` | Inputs arrive up to 2.0 ns after the clock edge: the block outside needs that time |
 | `set_output_delay -max 2.0` | The block outside needs our outputs 2.0 ns before the next edge |
 | `set_clock_uncertainty -setup 0.3` | Margin: every setup check gets 0.3 ns less |
+| `set_input_transition 0.3` | Edges at our inputs take 0.3 ns |
 | `set_load 0.05` | Every output port drives 0.05 pF |
 | `set_false_path -from` reset | Do not check paths that start at the reset port |
+
+The lines with `-min 0.5` and `-hold 0.1` are the values for hold checks.
 
 A path from an input or to an output is only partly ours, so it has to share the clock period with
 the outside:
 
-```text
-  reg→out, one clock period:
-  |◄──── our logic ────►|◄─ slack ─►|◄─ output delay ─►|◄─ uncertainty ─►|
-  edge 1                                                             edge 2
-```
+![How logic, slack, input or output delay and uncertainty share one clock period](img/period_budget.svg)
 
 The tool believes every line of this file. A wrong constraint gives a clean report and a chip that
 does not work.
@@ -150,7 +137,8 @@ does not work.
 
 STA looks at the connections, not at what the logic does. It can report a path that no real program
 ever uses, because two conditions never happen together. This is called a **false path**. You can tell
-the tool to ignore one with `set_false_path`, but only if you can prove that it is false.
+the tool to ignore one with `set_false_path`, but only if you can prove that it is false. The reset line in §6 is different: we skip reset on
+purpose, and its timing has to be handled separately.
 
 ## Read more (optional)
 

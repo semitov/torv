@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="352" viewBox="0 0 880 352" font-family="Helvetica,Arial,sans-serif" font-size="15">
+  <style>
+    .bg{fill:#fcfcfb}.t{fill:#0b0b0b}.s{fill:#52514e}.st{fill:#f1f0ec}
+    .u{fill:#ffffff;stroke:#52514e;stroke-width:1.4}
+    .w{stroke:#52514e;stroke-width:1.8;fill:none}.g{stroke:#a3a29c;stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+    .b1{fill:#dcebfb;stroke:#2a78d6;stroke-width:1.4}.l1{stroke:#2a78d6;stroke-width:2.4;fill:none}.x1{fill:#1d5fb0}
+    .b2{fill:#fde7dc;stroke:#eb6834;stroke-width:1.4}.l2{stroke:#eb6834;stroke-width:2.4;fill:none}.x2{fill:#b5461a}
+    .b3{fill:#dff5ea;stroke:#1baf7a;stroke-width:1.4}.l3{stroke:#1baf7a;stroke-width:2.4;fill:none}.x3{fill:#0f7a53}
+    .b4{fill:#e8e5fb;stroke:#6250d6;stroke-width:1.4}.l4{stroke:#6250d6;stroke-width:2.4;fill:none}.x4{fill:#5140c0}
+    .m1{fill:#2a78d6}.m2{fill:#eb6834}.m3{fill:#1baf7a}.m4{fill:#6250d6}.m0{fill:#52514e}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#1a1a19}.t{fill:#f0efec}.s{fill:#c3c2b7}.st{fill:#242423}
+      .u{fill:#2c2c2a;stroke:#c3c2b7}.w{stroke:#c3c2b7}.g{stroke:#77766f}.m0{fill:#c3c2b7}
+      .b1{fill:#16304d}.x1{fill:#7db3f0}.b2{fill:#45230f}.x2{fill:#f29a73}
+      .b3{fill:#14332a}.x3{fill:#5fd0a4}.b4{fill:#2a2550}.x4{fill:#aaa0f2}
+    }
+  </style>
+  <defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m4" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="bg" width="880" height="352" rx="8"/>
+  <rect class="b4" x="230" y="130" width="44" height="92" rx="0"/>
+  <rect class="b1" x="580" y="130" width="70" height="92" rx="0"/>
+  <text class="t" x="24" y="92" text-anchor="start" font-weight="bold">Clock</text>
+  <text class="t" x="24" y="172" text-anchor="start" font-weight="bold">D of the</text>
+  <text class="t" x="24" y="190" text-anchor="start" font-weight="bold">next FF</text>
+  <path class="w" d="M110,104 H230 V66 H440 V104 H650 V66 H840"/>
+  <path class="g" d="M230,44 V290"/>
+  <path class="g" d="M650,44 V290"/>
+  <text class="s" x="230" y="34" text-anchor="middle">edge 1: data is sent</text>
+  <text class="s" x="650" y="34" text-anchor="middle">edge 2: data is captured</text>
+  <path class="u" d="M110,154 H364 L372,176 L364,198 H110"/>
+  <path class="b2" d="M372,176 L380,154 H438 L446,176 L438,198 H380 z"/>
+  <path class="u" d="M840,154 H454 L446,176 L454,198 H840"/>
+  <text class="t" x="318" y="181" text-anchor="middle">old data</text>
+  <text class="x2" x="409.0" y="181" text-anchor="middle" font-size="12">changing</text>
+  <text class="t" x="515.0" y="181" text-anchor="middle">new data</text>
+  <rect class="b4" x="230" y="130" width="44" height="92" opacity="0.75"/>
+  <rect class="b1" x="580" y="130" width="70" height="92" opacity="0.75"/>
+  <text class="x4" x="252.0" y="181" text-anchor="middle" font-size="14" font-weight="bold">hold</text>
+  <text class="x1" x="615.0" y="181" text-anchor="middle" font-size="14" font-weight="bold">setup</text>
+  <path class="l4" d="M274,248 L372,248" marker-start="url(#a4)" marker-end="url(#a4)"/>
+  <text class="x4" x="323.0" y="270" text-anchor="middle" font-weight="bold">hold slack</text>
+  <path class="l1" d="M446,248 L580,248" marker-start="url(#a1)" marker-end="url(#a1)"/>
+  <text class="x1" x="513.0" y="270" text-anchor="middle" font-weight="bold">setup slack</text>
+  <path class="g" d="M372,198 V256"/>
+  <path class="g" d="M446,198 V256"/>
+  <path class="w" d="M230,304 L372,304" marker-end="url(#a0)"/>
+  <text class="s" x="382" y="309" text-anchor="start">fastest path</text>
+  <path class="w" d="M230,330 L446,330" marker-end="url(#a0)"/>
+  <text class="s" x="456" y="335" text-anchor="start">slowest path</text>
+</svg>

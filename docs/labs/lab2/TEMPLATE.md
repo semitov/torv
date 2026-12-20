@@ -6,7 +6,7 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 ## Three clock periods
 
 - Date and commit (`git log -1 --oneline`):
-- LibreLane version, and how it runs (Docker image, other):
+- LibreLane version, and how it runs (Lab 0 installs 3.0.16 with Docker):
 - My prediction for 6 ns, **before** running it (area, slow-corner setup slack):
 - Was it right?
 
@@ -14,7 +14,7 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 |---|---|---|---|
 | Cell area (µm²) | | | |
 | Cells | | | |
-| Setup WS slow / TNS (ns) | | | |
+| Setup WS slow (ns) / TNS (ns) | | | |
 | Setup WS typ (ns) | | | |
 | Setup WS fast (ns) | | | |
 
@@ -34,7 +34,7 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 
 **Q3. Follow the path**
 
-- Startpoint (RTL register, pipeline stage):
+- Startpoint (RTL register, between which stages):
 - Endpoint (port, bus):
 
 | Piece | Ends at (ns) | Delay (ns) |

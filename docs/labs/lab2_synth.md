@@ -2,7 +2,7 @@
 
 **Goal:** turn the TORV RTL into a gate-level netlist, read the synthesis and timing reports,
 and explain the worst path of the design in your own words.
-**Time:** about 4–6 hours for Q1–Q8, up to 8 if this is your first timing report. The tools need
+**Time:** about 5–7 hours for Q1–Q8, up to 8 if this is your first timing report. The tools need
 only 10–20 minutes of it; the rest is reading reports. Take your time in §3: everything after it
 uses it.
 The bonus questions in §7 are optional: at most two of them, about one extra hour.
@@ -20,8 +20,11 @@ Read these first (about one hour):
 - [librelane/constraints.sdc](../../librelane/constraints.sdc): all of it, it is short. These are
   the timing rules the design is checked against.
 - [librelane/config.yaml](../../librelane/config.yaml): the comments explain each setting.
-- [spec §7–§8](../../spec/RV32IM_Current_Implementation.md#7-execute-stage): the execute and
-  memory stages. The worst path runs through them.
+- [spec §5](../../spec/RV32IM_Current_Implementation.md#5-pipeline-registers) and
+  [§9](../../spec/RV32IM_Current_Implementation.md#9-hazard-handling), first half: the pipeline
+  registers, forwarding, and how a load or store address is made. The worst path runs through them.
+  The two data buses, DBUS and SBUS, are in
+  [§3.2](../../spec/RV32IM_Current_Implementation.md#32-dbus--sbus).
 
 ```text
  rtl/*.sv ──Yosys──► generic logic ──ABC──► netlist of SG13G2 cells ──OpenSTA──► slack per corner
@@ -57,6 +60,15 @@ source scripts/env.sh
 make -C librelane check-env          # no error message means OK
 ```
 
+Create your branch and your report now, so you can fill it in while you work:
+
+```bash
+git switch main && git pull
+git switch -c docs/lab2-<your-github-username>
+cp docs/labs/lab2/TEMPLATE.md docs/labs/lab2/<your-github-username>.md
+git log -1 --oneline                 # the commit for your report
+```
+
 1. **Run 10 ns and 8 ns.** Each run takes about 1–3 minutes. `TAG` names the run directory,
    `librelane/runs/<TAG>/`; without different tags the second run overwrites the first.
 
@@ -77,17 +89,13 @@ make -C librelane check-env          # no error message means OK
    make -C librelane synth CLOCK_PERIOD=6 TAG=lab2_p6
    ```
 
-4. **Fill in the QoR table.** `make qor` gives you the area and the slacks. The number of cells is
-   in the synthesis report, and the slack and TNS per corner are in the STA summary:
+4. **Fill in the QoR table.** `make qor` gives you the slacks and the TNS (of the worst corner). Its
+   number of violators adds up all corners, and you can ignore the power. The exact area and the
+   number of cells are in the synthesis report:
 
    ```bash
    grep -E ' cells$|Chip area|sequential' librelane/runs/lab2_p*/*-yosys-synthesis/reports/stat.rpt
-   less -S librelane/runs/lab2_p8/*-openroad-staprepnr/summary.rpt     # arrow keys to scroll, q to quit
    ```
-
-   Make the terminal wide. The first five columns are about **hold** (worst slack, worst reg-to-reg
-   slack, TNS, violations, of which reg-to-reg), the next five are the same for **setup**, and
-   the last two are max cap and max slew violations. For the table you need the setup ones.
 
 **Q1. Area against clock period.** Compare the area and the number of cells of the three runs.
 Is this what you expected from a tighter clock? Check how far the similarity goes:
@@ -128,9 +136,9 @@ Pre-PnR timing is in `librelane/runs/<tag>/*-openroad-staprepnr/<corner>/`:
 
 | File | What it is |
 |------|------------|
-| `max.rpt` | The 1000 worst **setup** paths in full detail, worst first |
+| `max.rpt` | The worst **setup** path of each of the 1000 worst endpoints, in full detail, worst first |
 | `min.rpt` | The same for **hold** |
-| `violator_list.rpt` | One line per violating endpoint, with the kind of path. Only a title if nothing fails |
+| `violator_list.rpt` | One line per violating endpoint, with the kind of path. Only a title if nothing fails. It writes the startpoint as `/Q`; the path still starts at CLK, as `max.rpt` shows |
 
 Two small helpers make `max.rpt` easier to use. Paste them into your terminal:
 
@@ -199,23 +207,26 @@ Work with the **10 ns run at the slow corner** and path number 1.
 
 **Q3. Follow the path.**
 
-- Startpoint: which RTL register is it, and which pipeline stage does it belong to?
+- Startpoint: which RTL register is it, and between which two pipeline stages does it sit? (The
+  path then runs through the logic of the stage before it. That is forwarding: the older instruction
+  hands its result back to the younger one.)
 - Endpoint: which output port is it, and on which bus?
-- The path has five pieces. Read the **Time** column at the end of each piece and fill in the table:
+- The path has five pieces. Read the **Time** at the end of each piece and fill in the table. For a
+  net such as `d_haddr[29]`, the time is on the line above the net name.
 
   | Piece | Ends at |
   |-------|---------|
-  | Flip-flop, clock to Q | `u_core.ex_mem_wb_sel[1]` |
+  | Flip-flop, clock to Q | `/Q` of the startpoint |
   | Forwarding: pick the newest value of the base register | `_14576_/X` |
   | Adder: base register + immediate = address | `d_haddr[29]` |
-  | Address decode: is it for the SBUS? | `sbus_valid` |
-  | Output buffer | `s_htrans[1]` |
+  | Address decode: which bus is it for? | `_15235_/X` |
+  | Output buffer | the endpoint |
 
   (If your cell numbers are different, `_14576_` is the last buffer before the long row of `o21ai`
-  and `a21oi` cells.)
+  and `a21oi` cells, and `_15235_` is the last cell before the output buffer.)
 
-  Which piece takes the longest, and why is that kind of logic slow? (Look at how many cells it has,
-  and in which order they work.)
+  Which piece takes the longest, and why is that kind of logic slow? (The `o21ai` and `a21oi`
+  cells are small AND-OR gates. Here they pass the carry from one bit to the next.)
 - What kind of instruction calculates its address in this adder?
 
 To look up what a cell on the path is connected to: `grep -A8 ' _<number>_ (' $N`.
@@ -228,13 +239,21 @@ To look up what a cell on the path is connected to: `grep -A8 ' _<number>_ (' $N
 - Without running anything: what would the slack of path 1 be with an output delay of 1 ns?
 
 Do not change `constraints.sdc`: timing that closes because the constraint was relaxed is not timing
-closure. Real numbers for this budget come later, from the SoC around the core.
+closure.
 
 **Q5. Corners.** Give the worst setup slack and the worst hold slack for the three corners at 10 ns.
-Which corner is the worst for setup, which for hold, and why is it not the same one?
+Which corner is the worst for setup, which for hold, and why is it not the same one? All corners are in
+one table:
+
+```bash
+less -S librelane/runs/lab2_p10/*-openroad-staprepnr/summary.rpt    # arrow keys to scroll, q to quit
+```
+
+The first column of numbers is the worst **hold** slack, the sixth is the worst **setup** slack.
 
 **Q6. How fast can it go?** From your 10 ns run, calculate the shortest period without setup
-violations at each corner, and the frequency in MHz. Check that it agrees with your 8 ns and 6 ns
+violations at each corner, and the frequency in MHz. (You saw in Q1 what happens to the netlist. So what
+does a 1 ns shorter period do to the slack?) Check that it agrees with your 8 ns and 6 ns
 runs.
 
 ## 5. One experiment
@@ -245,9 +264,10 @@ Synthesis has many settings. Choose **one** row and keep everything else as it i
 |------|----------------|-----------------|
 | `delay1` | `-c SYNTH_STRATEGY="DELAY 1"` | ABC script that aims at speed instead of area |
 | `delay4` | `-c SYNTH_STRATEGY="DELAY 4"` | Another speed script, from a different flow |
-| `area3` | `-c SYNTH_STRATEGY="AREA 3"` | Another area script |
+| `area3` | `-c SYNTH_STRATEGY="AREA 3"` | An area script, from the same other flow as `delay4` |
 
-1. **Write your guess first**: area up or down, slow-corner slack better or worse, and why.
+1. **Write your guess first**: area up or down, slow-corner slack better or worse, and why. A wrong
+   guess is fine.
 2. Run it (1–4 minutes). Put the extra argument in **single quotes**:
 
    ```bash
@@ -255,6 +275,11 @@ Synthesis has many settings. Choose **one** row and keep everything else as it i
    ```
 
 3. Compare with your `lab2_p8` run: area (also in %), cells, and slack at the slow corner.
+
+   ```bash
+   grep -E ' cells$|Chip area' librelane/runs/lab2_delay1/*-yosys-synthesis/reports/stat.rpt
+   make -C librelane qor TAG=lab2_delay1
+   ```
 
 **Q7.** Was your guess right? Would you switch TORV to this setting? Say what you gain and what you
 pay.
@@ -280,7 +305,7 @@ say that a chip works at some frequency.
 
 **Q8.** [open_source_flow.md §6](../open_source_flow.md#6-rtl-to-gds-and-signoff) has the table
 *Results at 10 ns* after the full flow. Put your 10 ns numbers next to it: cell area and setup slack
-at the three corners.
+at the three corners. (The docs list the corners in a different order.)
 
 - How much slack is lost at the slow corner? Name two reasons from the table above.
 - Your pre-PnR run meets 10 ns at all corners. Does the chip after the full flow?
@@ -293,8 +318,8 @@ of them, and stop after about an hour: an idea with a reason is enough.
 - **B1. Constant cells.** There are almost a thousand `sg13g2_tiehi` cells (a constant 1). Look at
   one register file flip-flop: `grep -m1 -B3 -A2 '\.Q(\\u_core\.u_rf\.' $N`. Which pin needs the
   constant, and why? Hint: compare the `always_ff` of `torv_regfile.sv` with another one in `rtl/`.
-- **B2. One slow cell.** On path 1, the last cell of the adder is about three times slower than its
-  neighbours. What is different about it? Look at **Cap**, and at `set_load` in the SDC file.
+- **B2. One slow cell.** On path 1, the last cell of the adder is three to six times slower than the
+  other cells of the adder. What is different about it? Look at **Cap**, and at `set_load` in the SDC file.
 - **B3. Inside the core.** In `paths $SLOW/max.rpt | head -80`, find the first path that ends in a
   flip-flop (`_<number>_` after the arrow). Why does it have a better slack than path 1, although
   its signal arrives later? What would the maximum frequency be if only such paths counted?
@@ -303,11 +328,10 @@ of them, and stop after about an hour: an idea with a reason is enough.
 
 ## 8. Hand in
 
+When your report is filled in:
+
 ```bash
-git switch main && git pull
-git switch -c docs/lab2-<your-github-username>
-cp docs/labs/lab2/TEMPLATE.md docs/labs/lab2/<your-github-username>.md
-# fill it in
+git status                           # only your file
 git add docs/labs/lab2/<your-github-username>.md
 git commit -m "docs(labs): add Lab 2 report for <your name>"
 git push -u origin HEAD
@@ -333,6 +357,7 @@ this netlist to a layout.
 | Two runs show the same clock period | Same `TAG` twice. `make qor` prints the tag and the period of the run |
 | A run with `SYNTH_STRATEGY` fails at once | The quotes. Copy the line exactly: single quotes outside, double quotes inside |
 | `paths: command not found`, or `$SLOW` is empty | New terminal: paste the helpers of §3 again (and `N=…` from §2), from the repository root, in bash |
+| `max.rpt` has a line `clock reconvergence pessimism` that is not in the example | It is 0 in this lab, ignore it |
 | `violator_list.rpt` has only a title | Nothing is violated at that corner |
 | `Max fanout violations` is above 1000 | Expected before PnR: synthesis buffers nets to at most 10 loads, the cell library asks for 8. It is a soft limit |
 | `[Checker.LintWarnings] 16 Lint warnings found` | Expected with the current RTL |

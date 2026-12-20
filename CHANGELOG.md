@@ -13,7 +13,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions from 
   with `scripts/lab1_bug.sh`; each member's report goes to `docs/labs/lab1/<github-username>.md`.
 - Lab 2 (`docs/labs/lab2_synth.md`): synthesis at 10, 8 and 6 ns, reading the synthesis and
   pre-PnR timing reports, the worst path and its I/O budget, and one synthesis experiment; reports
-  go to `docs/labs/lab2/<github-username>.md`.
+  go to `docs/labs/lab2/<github-username>.md`. Timing background in
+  `docs/labs/lab2/timing_basics.md`.
 - `scripts/lint.sh`: Verilator lint of the hardened block (`torv_cpu`), used by CI.
 - GitHub Actions CI (`lint`, `regress`), `CONTRIBUTING.md`, `CODEOWNERS`, issue and PR templates.
 

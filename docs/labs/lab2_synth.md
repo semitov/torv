@@ -11,8 +11,10 @@ The bonus questions in §7 are optional: at most two of them, about one extra ho
 **Hand in:** one pull request that adds `docs/labs/lab2/<your-github-username>.md`, filled in
 from [`lab2/TEMPLATE.md`](lab2/TEMPLATE.md).
 
-Read these first (about 45 minutes):
+Read these first (about one hour):
 
+- [lab2/timing_basics.md](lab2/timing_basics.md): setup, hold, slack and constraints in 15 minutes.
+  Start here if timing analysis is new to you.
 - [open_source_flow.md §5](../open_source_flow.md#5-synthesis-and-pre-pnr-timing): what
   `make -C librelane` runs, and where the outputs are.
 - [librelane/constraints.sdc](../../librelane/constraints.sdc): all of it, it is short. These are

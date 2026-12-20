@@ -73,8 +73,8 @@ source scripts/env.sh
    The save file [`lab1/pipeline.gtkw`](lab1/pipeline.gtkw) opens GTKWave with the signals below
    already added, grouped by pipeline stage and in hex. Press *Zoom Fit* (the magnifier with the
    square) to see the whole run, then zoom in on the PCs you are looking for.
-   The signals live under `TOP → tb_torv_soc → dut → u_cpu → u_core` (left panel), if you want
-   to add more: select them, then *Append*.
+   The signals live under `TOP → tb_torv_soc → dut → u_cpu → u_core` (left panel; newer Verilator
+   versions have no `TOP` level), if you want to add more: select them, then *Append*.
 
    | Signal | Meaning |
    |--------|---------|
@@ -83,6 +83,7 @@ source scripts/env.sh
    | `if_id_pc`, `if_id_inst` | Instruction in ID |
    | `id_ex_pc` | Instruction in EX |
    | `forward_a`, `forward_b` | Operand source in EX: `0` register file, `1` MEM/WB, `2` EX/MEM |
+   | `load_use` | Load-use hazard detected (internal signal of the hazard unit, in `u_hz`) |
    | `stall_pc_h`, `stall_if_id`, `bubble_id_ex` | Hazard unit outputs (`stall_pc_h` is the hazard unit's `stall_pc` output inside `torv_core`) |
    | `flush` | Taken branch or jump in EX |
    | `mem_wb_rd`, `mem_wb_result` | What is written back |
@@ -223,5 +224,6 @@ You are done with Lab 1 when your pull request is merged. Next is Lab 2: synthes
 | `TIMEOUT waiting for TORV tohost` | The program never reached PASS or FAIL: the pipeline is stuck or jumped somewhere wrong. Use `--pc-trace` and look at the last PCs |
 | `registered forwarding select mismatch` | The simulation-only check in `torv_core` stopped the run. Read spec §9: what does `u_fwd_chk` compare? |
 | GTKWave shows no signals under `dut` | You ran without `--vcd`, or opened an old VCD. Rerun with `--vcd` |
+| GTKWave shows only the red group titles | Your script is old: `git switch main && git pull`, then open it again with `--save` |
 | The regression fails with the bug reset | `git status`: something under `rtl/` is still modified. `./scripts/lab1_bug.sh reset` |
 | Anything else | Post the command and the error in the ASIC Task Force Telegram topic |

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="314" viewBox="0 0 880 314" font-family="Helvetica,Arial,sans-serif" font-size="14">
+  <style>
+    .bg{fill:#ffffff;stroke:#d9d8d3}.t{fill:#1b1b1a}.s{fill:#5c5b56}.blk{fill:#f6f6f3;stroke:#bdbcb5}
+    .g{fill:#ffffff;stroke:#4a4944;stroke-width:1.6}.w{fill:none;stroke:#8b8a83;stroke-width:1.6}
+    .d{fill:none;stroke:#a9a8a1;stroke-width:1.2;stroke-dasharray:4 4}
+    .p{fill:none;stroke:#1f6fd0;stroke-width:3}.pg{fill:#e6f0fc;stroke:#1f6fd0;stroke-width:1.8}.pt{fill:#175aad}.pf{fill:#1f6fd0}
+    .bad{fill:#fbdcd8;stroke:#cf3f33;stroke-width:1.4}.badt{fill:#b02f24}
+    .ok{fill:none;stroke:#178a5a;stroke-width:2}.okf{fill:#178a5a}.okt{fill:#10704a}.okb{fill:#dcf3e8;stroke:#178a5a;stroke-width:1.4}
+    .o{fill:#efeefa;stroke:#6f62c9;stroke-width:1.4}.ot{fill:#5446b3}.wh{fill:#ffffff}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#161b22;stroke:#30363d}.t{fill:#e8e8e4}.s{fill:#b0afa8}.blk{fill:#1e242c;stroke:#4d545d}
+      .g{fill:#262d36;stroke:#c6c5be}.w{stroke:#8f8e87}.d{stroke:#6f6e68}
+      .p{stroke:#5aa2f5}.pg{fill:#16304f;stroke:#5aa2f5}.pt{fill:#8fc1fa}.pf{fill:#5aa2f5}
+      .bad{fill:#4a1f1b;stroke:#e8695d}.badt{fill:#f59a90}
+      .ok{stroke:#3fbf88}.okf{fill:#3fbf88}.okt{fill:#6fd9ab}.okb{fill:#143626;stroke:#3fbf88}
+      .o{fill:#2a2650;stroke:#9a8ff0}.ot{fill:#b9b0fa}
+    }
+  </style>
+  <defs><marker id="k" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="okf" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <rect class="bg" x=".5" y=".5" width="879" height="313" rx="8"/>
+  <rect class="blk" x="150" y="44" width="580" height="250" rx="10"/>
+  <text class="s" x="166" y="282" text-anchor="start" font-size="13">our block (torv_cpu)</text>
+  <path class="p" d="M60,122 H820"/>
+  <rect class="g" x="320" y="98" width="64" height="84" rx="2"/><text class="s" x="332" y="116" text-anchor="middle" font-size="13">D</text><text class="s" x="372" y="116" text-anchor="middle" font-size="13">Q</text><path class="g" d="M343,182 L352,168 L361,182"/>
+  <rect class="g" x="530" y="98" width="64" height="84" rx="2"/><text class="s" x="542" y="116" text-anchor="middle" font-size="13">D</text><text class="s" x="582" y="116" text-anchor="middle" font-size="13">Q</text><path class="g" d="M553,182 L562,168 L571,182"/>
+  <text class="t" x="352" y="88" text-anchor="middle" font-weight="bold">FF1</text>
+  <text class="t" x="562" y="88" text-anchor="middle" font-weight="bold">FF2</text>
+  <path class="g" d="M206,142 C182,142 182,114 202,113 C202,94 228,90 236,103 C246,92 270,96 268,114 C290,114 290,142 266,142 Z"/><text class="t" x="236" y="128" text-anchor="middle">logic</text>
+  <path class="g" d="M427,142 C403,142 403,114 423,113 C423,94 449,90 457,103 C467,92 491,96 489,114 C511,114 511,142 487,142 Z"/><text class="t" x="457" y="128" text-anchor="middle">logic</text>
+  <path class="g" d="M630,142 C606,142 606,114 626,113 C626,94 652,90 660,103 C670,92 694,96 692,114 C714,114 714,142 690,142 Z"/><text class="t" x="660" y="128" text-anchor="middle">logic</text>
+  <path class="w" d="M352,182 V218 H562 V182"/>
+  <text class="s" x="457" y="212" text-anchor="middle" font-size="13">CLK</text>
+  <path class="p" d="M60,256 H820"/>
+  <path class="g" d="M427,276 C403,276 403,248 423,247 C423,228 449,224 457,237 C467,226 491,230 489,248 C511,248 511,276 487,276 Z"/><text class="t" x="457" y="262" text-anchor="middle">logic</text>
+  <path class="g" d="M132,113 H148 L158,122 L148,131 H132 Z"/>
+  <path class="g" d="M718,113 H734 L744,122 L734,131 H718 Z"/>
+  <text class="s" x="60" y="108" text-anchor="start">input</text>
+  <text class="s" x="820" y="108" text-anchor="end">output</text>
+  <path class="g" d="M132,247 H148 L158,256 L148,265 H132 Z"/>
+  <path class="g" d="M718,247 H734 L744,256 L734,265 H718 Z"/>
+  <text class="s" x="60" y="242" text-anchor="start">input</text>
+  <text class="s" x="820" y="242" text-anchor="end">output</text>
+  <path class="p" d="M352,182 V122 H384"/>
+  <path class="p" d="M562,182 V122 H594"/>
+  <circle class="pf" cx="352" cy="182" r="5.5"/>
+  <circle class="pf" cx="562" cy="182" r="5.5"/>
+  <circle class="pf" cx="320" cy="122" r="5.5"/>
+  <circle class="pf" cx="530" cy="122" r="5.5"/>
+  <circle class="pf" cx="158" cy="122" r="5.5"/>
+  <circle class="pf" cx="158" cy="256" r="5.5"/>
+  <circle class="pf" cx="744" cy="122" r="5.5"/>
+  <circle class="pf" cx="744" cy="256" r="5.5"/>
+  <circle class="pf" cx="236" cy="80" r="12"/><text x="236" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">1</text>
+  <circle class="pf" cx="457" cy="80" r="12"/><text x="457" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">2</text>
+  <circle class="pf" cx="660" cy="80" r="12"/><text x="660" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">3</text>
+  <circle class="pf" cx="524" cy="236" r="12"/><text x="524" y="241" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">4</text>
+</svg>

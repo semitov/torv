@@ -7,7 +7,7 @@ open-source flow (LibreLane on IHP SG13G2), and every lab ends with a pull reque
 |-----|-------|-------|------------------------------|
 | 0 | Environment setup | [lab0_setup.md](lab0_setup.md) | Your row in [members.md](members.md) + `lab0_check.sh` output |
 | 1 | Simulation, regression and bug hunt | [lab1_sim.md](lab1_sim.md) | `lab1/<you>.md`: perf table, pipeline answers, bugs found |
-| 2 | Synthesis and pre-PnR timing | coming soon | QoR table at three clock periods |
+| 2 | Synthesis and pre-PnR timing | [lab2_synth.md](lab2_synth.md) | `lab2/<you>.md`: QoR table at three clock periods, worst path explained, one experiment |
 | 3 | Full RTL-to-GDS flow | coming soon | Signoff summary |
 | 4 | Tune one setting in your area | coming soon | A merged change with before/after QoR |
 | 5 | Chip level: SRAM macros and pad ring | coming soon | Your piece of the TO1 trial run |

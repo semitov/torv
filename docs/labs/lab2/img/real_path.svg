@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" font-family="Helvetica,Arial,sans-serif" font-size="14">
+  <style>
+    .bg{fill:#ffffff;stroke:#d9d8d3}.t{fill:#1b1b1a}.s{fill:#5c5b56}.blk{fill:#f6f6f3;stroke:#bdbcb5}
+    .g{fill:#ffffff;stroke:#4a4944;stroke-width:1.6}.w{fill:none;stroke:#8b8a83;stroke-width:1.6}
+    .d{fill:none;stroke:#a9a8a1;stroke-width:1.2;stroke-dasharray:4 4}
+    .p{fill:none;stroke:#1f6fd0;stroke-width:3}.pg{fill:#e6f0fc;stroke:#1f6fd0;stroke-width:1.8}.pt{fill:#175aad}.pf{fill:#1f6fd0}
+    .bad{fill:#fbdcd8;stroke:#cf3f33;stroke-width:1.4}.badt{fill:#b02f24}
+    .ok{fill:none;stroke:#178a5a;stroke-width:2}.okf{fill:#178a5a}.okt{fill:#10704a}.okb{fill:#dcf3e8;stroke:#178a5a;stroke-width:1.4}
+    .o{fill:#efeefa;stroke:#6f62c9;stroke-width:1.4}.ot{fill:#5446b3}.wh{fill:#ffffff}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#161b22;stroke:#30363d}.t{fill:#e8e8e4}.s{fill:#b0afa8}.blk{fill:#1e242c;stroke:#4d545d}
+      .g{fill:#262d36;stroke:#c6c5be}.w{stroke:#8f8e87}.d{stroke:#6f6e68}
+      .p{stroke:#5aa2f5}.pg{fill:#16304f;stroke:#5aa2f5}.pt{fill:#8fc1fa}.pf{fill:#5aa2f5}
+      .bad{fill:#4a1f1b;stroke:#e8695d}.badt{fill:#f59a90}
+      .ok{stroke:#3fbf88}.okf{fill:#3fbf88}.okt{fill:#6fd9ab}.okb{fill:#143626;stroke:#3fbf88}
+      .o{fill:#2a2650;stroke:#9a8ff0}.ot{fill:#b9b0fa}
+    }
+  </style>
+  <defs><marker id="k" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="okf" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <rect class="bg" x=".5" y=".5" width="879" height="279" rx="8"/>
+  <rect class="pg" x="50" y="74" width="64" height="84" rx="2"/><text class="s" x="62" y="92" text-anchor="middle" font-size="13">D</text><text class="s" x="102" y="92" text-anchor="middle" font-size="13">Q</text><path class="pg" d="M73,158 L82,144 L91,158"/>
+  <rect class="pg" x="764" y="106" width="64" height="84" rx="2"/><text class="s" x="776" y="124" text-anchor="middle" font-size="13">D</text><text class="s" x="816" y="124" text-anchor="middle" font-size="13">Q</text><path class="pg" d="M787,190 L796,176 L805,190"/>
+  <text class="t" x="82" y="42" text-anchor="middle" font-weight="bold">FF1</text>
+  <text class="s" x="82" y="62" text-anchor="middle" font-size="13" font-family="Consolas,Menlo,monospace">id_ex_pc_p4[3]</text>
+  <text class="t" x="796" y="74" text-anchor="middle" font-weight="bold">FF2</text>
+  <text class="s" x="796" y="94" text-anchor="middle" font-size="13" font-family="Consolas,Menlo,monospace">ex_mem_pc_p4[3]</text>
+  <rect class="d" x="318" y="70" width="176" height="122" rx="6"/>
+  <path class="w" d="M300,114 H340"/>
+  <path class="w" d="M300,146 H340"/>
+  <path class="w" d="M300,162 H340"/>
+  <text class="s" x="294" y="118" text-anchor="end" font-size="12">control</text>
+  <text class="s" x="294" y="150" text-anchor="end" font-size="12">control</text>
+  <text class="s" x="294" y="166" text-anchor="end" font-size="12">old value</text>
+  <path class="w" d="M376,154 H392 V142 H412"/>
+  <path class="p" d="M82,158 V98 H340"/>
+  <path class="p" d="M376,106 H392 V118 H412"/>
+  <path class="p" d="M478,130 H582"/>
+  <path class="p" d="M628,130 H764"/>
+  <path class="pg" d="M340,88 H358 A18,18 0 0 1 358,124 H340 Z"/>
+  <path class="g" d="M340,136 H358 A18,18 0 0 1 358,172 H340 Z"/>
+  <path class="pg" d="M402,102 Q422,130 402,158 Q444,158 466,130 Q444,102 402,102 Z"/>
+  <circle class="pg" cx="472" cy="130" r="6"/>
+  <path class="pg" d="M582,108 V152 L616,130 Z"/>
+  <circle class="pg" cx="622" cy="130" r="6"/>
+  <text class="t" x="406" y="212" text-anchor="middle">AND-OR-invert gate</text>
+  <text class="pt" x="406" y="231" text-anchor="middle" font-weight="bold">a22oi: + 0.100 ns</text>
+  <text class="t" x="602" y="180" text-anchor="middle">inverter</text>
+  <text class="pt" x="602" y="199" text-anchor="middle" font-weight="bold">inv: + 0.060 ns</text>
+  <text class="t" x="82" y="212" text-anchor="middle">flip-flop</text>
+  <text class="pt" x="82" y="231" text-anchor="middle" font-weight="bold">CLK to Q: + 0.249 ns</text>
+  <text class="pt" x="210" y="88" text-anchor="middle" font-size="16" font-weight="bold">0.249</text>
+  <text class="pt" x="536" y="120" text-anchor="middle" font-size="16" font-weight="bold">0.350</text>
+  <text class="pt" x="696" y="120" text-anchor="middle" font-size="16" font-weight="bold">0.410</text>
+  <circle class="pf" cx="82" cy="158" r="5.5"/>
+  <circle class="pf" cx="764" cy="130" r="5.5"/>
+  <text class="pt" x="96" y="178" text-anchor="start" font-size="13">start</text>
+  <text class="pt" x="756" y="152" text-anchor="end" font-size="13">end</text>
+  <text class="s" x="30" y="262" text-anchor="start" font-size="13">Blue numbers on the wires: time since the clock edge, in ns (slow corner). Dashed box: one library cell.</text>
+</svg>

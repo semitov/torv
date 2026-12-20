@@ -49,22 +49,30 @@ placement nobody knows how long they are.
 ## 3. Setup and hold
 
 A flip-flop copies its input D at the clock edge. D must be stable for a short time before the edge
-(**setup time**) and after it (**hold time**).
+(**setup time**) and after it (**hold time**). This is true at **every** edge.
 
-![Clock and data waveform with the setup window before edge 2 and the hold window after edge 1](img/setup_hold.svg)
+Take the paths from FF1 to FF2, with the same clock. The figure shows the D pin of FF2 twice: once as
+if the data took the fastest path, once as if it took the slowest one.
+
+![Waveforms of the clock, Q of FF1, and D of FF2 for the fastest path with the hold window after edge 1 and for the slowest path with the setup window before edge 2](img/setup_hold.svg)
+
+At edge 1 two things happen at once: FF1 sends the new data, and FF2 takes the **old** data.
+
+- **Hold, at edge 1, fastest path:** the new data must not reach FF2 before its hold window is
+  over. If it does, it destroys the old data that FF2 is just taking.
+- **Setup, at edge 2, slowest path:** the new data must be at FF2 before its setup window begins.
+
+Only the two windows that matter for these checks are drawn. Uncertainty (§5) is left out.
 
 | | Setup | Hold |
 |---|---|---|
 | Question | Is the **slowest** path fast enough? | Is the **fastest** path slow enough? |
-| Compared with | The **next** clock edge | The **same** clock edge |
+| Compared with | The **next** edge (edge 2) | The **same** edge that sends the data (edge 1) |
 | Also called | max delay analysis, `max.rpt` | min delay analysis, `min.rpt` |
 | If it fails | A slower clock helps | A slower clock does not help |
 
 So you can escape from a setup violation by lowering the frequency, but not from a hold violation: it
 must be fixed before tapeout.
-
-In the figure, the old data must stay until the hold window is over, and the new data must be there
-before the setup window begins. (Uncertainty, §5, is left out.)
 
 ## 4. Arrival, required, slack
 

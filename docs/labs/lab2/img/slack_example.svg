@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="308" viewBox="0 0 880 308" font-family="Helvetica,Arial,sans-serif" font-size="15">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="322" viewBox="0 0 880 322" font-family="Helvetica,Arial,sans-serif" font-size="15">
   <style>
     .bg{fill:#fcfcfb}.t{fill:#0b0b0b}.s{fill:#52514e}.st{fill:#f1f0ec}
     .u{fill:#ffffff;stroke:#52514e;stroke-width:1.4}
@@ -16,10 +16,10 @@
     }
   </style>
   <defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m0" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m3" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m4" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-  <rect class="bg" width="880" height="308" rx="8"/>
-  <rect class="u" x="40" y="40" width="56" height="76" rx="3"/><text class="t" x="68" y="64" text-anchor="middle" font-weight="bold">FF1</text><text class="s" x="49" y="83" text-anchor="middle" font-size="12">D</text><text class="s" x="87" y="83" text-anchor="middle" font-size="12">Q</text><path class="w" d="M60,116 L68,104 L76,116"/>
-  <rect class="u" x="40" y="176" width="56" height="76" rx="3"/><text class="t" x="68" y="200" text-anchor="middle" font-weight="bold">FF2</text><text class="s" x="49" y="219" text-anchor="middle" font-size="12">D</text><text class="s" x="87" y="219" text-anchor="middle" font-size="12">Q</text><path class="w" d="M60,252 L68,240 L76,252"/>
-  <rect class="u" x="700" y="108" width="56" height="76" rx="3"/><text class="t" x="728" y="132" text-anchor="middle" font-weight="bold">FF3</text><text class="s" x="709" y="151" text-anchor="middle" font-size="12">D</text><text class="s" x="747" y="151" text-anchor="middle" font-size="12">Q</text><path class="w" d="M720,184 L728,172 L736,184"/>
+  <rect class="bg" width="880" height="322" rx="8"/>
+  <rect class="u" x="40" y="40" width="56" height="76" rx="3"/><text class="t" x="68" y="57" text-anchor="middle" font-weight="bold">FF1</text><text class="s" x="49" y="73" text-anchor="middle" font-size="12">D</text><text class="s" x="87" y="73" text-anchor="middle" font-size="12">Q</text><path class="w" d="M60,116 L68,104 L76,116"/><text class="s" x="68" y="133" text-anchor="middle" font-size="12">CLK</text><path class="l2" d="M68,116 V78 H96"/><circle class="m2" cx="68" cy="116" r="4.5"/>
+  <rect class="u" x="40" y="176" width="56" height="76" rx="3"/><text class="t" x="68" y="193" text-anchor="middle" font-weight="bold">FF2</text><text class="s" x="49" y="209" text-anchor="middle" font-size="12">D</text><text class="s" x="87" y="209" text-anchor="middle" font-size="12">Q</text><path class="w" d="M60,252 L68,240 L76,252"/><text class="s" x="68" y="269" text-anchor="middle" font-size="12">CLK</text><path class="w" d="M68,252 V214 H96"/><circle class="m0" cx="68" cy="252" r="4.5"/>
+  <rect class="u" x="700" y="108" width="56" height="76" rx="3"/><text class="t" x="728" y="125" text-anchor="middle" font-weight="bold">FF3</text><text class="s" x="709" y="141" text-anchor="middle" font-size="12">D</text><text class="s" x="747" y="141" text-anchor="middle" font-size="12">Q</text><path class="w" d="M720,184 L728,172 L736,184"/><text class="s" x="728" y="201" text-anchor="middle" font-size="12">CLK</text>
   <rect class="b2" x="230" y="48" width="110" height="60" rx="6"/><text class="t" x="285.0" y="83.0" text-anchor="middle"></text>
   <rect class="u" x="230" y="184" width="110" height="60" rx="6"/><text class="t" x="285.0" y="219.0" text-anchor="middle"></text>
   <rect class="b2" x="460" y="116" width="110" height="60" rx="6"/><text class="t" x="515.0" y="151.0" text-anchor="middle"></text>
@@ -39,7 +39,7 @@
   <text class="x2" x="372" y="68" text-anchor="middle" font-weight="bold">0.8</text>
   <text class="s" x="372" y="204" text-anchor="middle" font-weight="bold">0.7</text>
   <text class="x2" x="635" y="136" text-anchor="middle" font-weight="bold">1.4</text>
-  <text class="s" x="728" y="212" text-anchor="middle">required 1.7</text>
-  <text class="x3" x="728" y="234" text-anchor="middle" font-weight="bold">slack +0.3</text>
-  <text class="s" x="40" y="290" text-anchor="start" font-size="14">Numbers on the wires: latest arrival time in ns. Orange: the critical path.</text>
+  <text class="s" x="728" y="224" text-anchor="middle">required 1.7</text>
+  <text class="x3" x="728" y="246" text-anchor="middle" font-weight="bold">slack +0.3</text>
+  <text class="s" x="40" y="304" text-anchor="start" font-size="14">Numbers on the wires: latest arrival time in ns. Orange: the critical path.</text>
 </svg>

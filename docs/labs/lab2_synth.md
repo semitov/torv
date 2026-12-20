@@ -37,7 +37,7 @@ Read these first (about one hour):
 | Word | Meaning |
 |------|---------|
 | Standard cell | A ready-made gate or flip-flop of the PDK, e.g. `sg13g2_nand2_1` (2-input NAND, drive strength 1) |
-| Startpoint / endpoint | Where a timing path begins (flip-flop or input port) and ends (flip-flop or output port) |
+| Startpoint / endpoint | Where a timing path begins (clock pin of a flip-flop, or input port) and ends (D pin of a flip-flop, or output port) |
 | Arrival time | When the signal really gets to the endpoint |
 | Required time | When it must be there at the latest (setup) |
 | Slack | Setup: required − arrival. Negative = violation |

@@ -24,8 +24,14 @@ That is what Lab 1 was for.
 
 ## 2. Timing paths
 
-STA cuts the design into paths. A path starts at a flip-flop or an input port, goes through
-combinational logic, and ends at the next flip-flop or an output port. So there are four kinds:
+STA cuts the design into paths. Every path has a startpoint and an endpoint:
+
+- **Startpoint:** an input port, or the **clock pin** (CLK) of a flip-flop.
+- **Endpoint:** an output port, or the **data pin** (D) of a flip-flop.
+
+Q is not a startpoint. The data leaves the flip-flop because of the clock edge, so the path begins at
+CLK, and the first delay is CLK → Q. Two kinds of startpoint and two kinds of endpoint make four kinds
+of paths:
 
 ![The four kinds of timing paths: input to flip-flop, flip-flop to flip-flop, flip-flop to output, input to output](img/paths.svg)
 
@@ -74,7 +80,7 @@ A small example (these numbers are invented, not from TORV). Period 2.0 ns, setu
 ![Example circuit: FF1 and FF2 drive gates A and B, both drive gate C, which drives FF3](img/slack_example.svg)
 
 The 0.3 ns is the delay of the flip-flop itself, from the clock edge to its output Q (**clock to Q**).
-It is part of the path.
+It is part of the path, because the path starts at CLK.
 
 | Step | Calculation | ns |
 |------|-------------|----|
@@ -84,7 +90,7 @@ It is part of the path.
 | Required at FF3 | 2.0 − 0.2 − 0.1 | 1.7 |
 | **Slack** | 1.7 − 1.4 | **+0.3** |
 
-The critical path is FF1 → A → C → FF3. Making B faster changes nothing. Now make the period 1.6 ns:
+The critical path is FF1/CLK → FF1/Q → A → C → FF3/D. Making B faster changes nothing. Now make the period 1.6 ns:
 if the netlist is the same, the arrival stays 1.4, the required time becomes 1.3, and the slack is
 **−0.1 ns**, a violation.
 

@@ -25,7 +25,7 @@
   <path class="g" d="M830,48 V204"/>
   <text class="t" x="24" y="104" text-anchor="start" font-weight="bold">FF → output</text>
   <rect class="b2" x="150" y="76" width="290" height="46" rx="0"/>
-  <text class="x2" x="295.0" y="104" text-anchor="middle" font-size="14">our logic</text>
+  <text class="x2" x="295.0" y="104" text-anchor="middle" font-size="14">CLK → Q + our logic</text>
   <rect class="b3" x="440" y="76" width="110" height="46" rx="0"/>
   <text class="x3" x="495.0" y="104" text-anchor="middle" font-size="14">slack</text>
   <rect class="b4" x="550" y="76" width="170" height="46" rx="0"/>

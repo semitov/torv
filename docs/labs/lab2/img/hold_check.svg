@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="312" viewBox="0 0 880 312" font-family="Helvetica,Arial,sans-serif" font-size="14">
+  <style>
+    .bg{fill:#ffffff;stroke:#d9d8d3}.t{fill:#1b1b1a}.s{fill:#5c5b56}.blk{fill:#f6f6f3;stroke:#bdbcb5}
+    .g{fill:#ffffff;stroke:#4a4944;stroke-width:1.6}.w{fill:none;stroke:#8b8a83;stroke-width:1.6}
+    .d{fill:none;stroke:#a9a8a1;stroke-width:1.2;stroke-dasharray:4 4}
+    .p{fill:none;stroke:#1f6fd0;stroke-width:3}.pg{fill:#e6f0fc;stroke:#1f6fd0;stroke-width:1.8}.pt{fill:#175aad}.pf{fill:#1f6fd0}
+    .bad{fill:#fbdcd8;stroke:#cf3f33;stroke-width:1.4}.badt{fill:#b02f24}
+    .ok{fill:none;stroke:#178a5a;stroke-width:2}.okf{fill:#178a5a}.okt{fill:#10704a}.okb{fill:#dcf3e8;stroke:#178a5a;stroke-width:1.4}
+    .o{fill:#efeefa;stroke:#6f62c9;stroke-width:1.4}.ot{fill:#5446b3}.wh{fill:#ffffff}
+    @media (prefers-color-scheme:dark){
+      .bg{fill:#161b22;stroke:#30363d}.t{fill:#e8e8e4}.s{fill:#b0afa8}.blk{fill:#1e242c;stroke:#4d545d}
+      .g{fill:#262d36;stroke:#c6c5be}.w{stroke:#8f8e87}.d{stroke:#6f6e68}
+      .p{stroke:#5aa2f5}.pg{fill:#16304f;stroke:#5aa2f5}.pt{fill:#8fc1fa}.pf{fill:#5aa2f5}
+      .bad{fill:#4a1f1b;stroke:#e8695d}.badt{fill:#f59a90}
+      .ok{stroke:#3fbf88}.okf{fill:#3fbf88}.okt{fill:#6fd9ab}.okb{fill:#143626;stroke:#3fbf88}
+      .o{fill:#2a2650;stroke:#9a8ff0}.ot{fill:#b9b0fa}
+    }
+  </style>
+  <defs><marker id="k" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="okf" d="M0,1 L10,5 L0,9 z"/></marker></defs>
+  <rect class="bg" x=".5" y=".5" width="879" height="311" rx="8"/>
+  <text class="t" x="18" y="82" text-anchor="start" font-weight="bold">CLK</text>
+  <text class="t" x="18" y="146" text-anchor="start" font-weight="bold">D of FF2</text>
+  <rect class="bad" x="114" y="112" width="60.480000000000004" height="58" rx="0"/>
+  <path class="w" d="M100,94 H114 V62 H856"/>
+  <path class="p" d="M100,124 H663.4 L673.4,158 H856 M100,158 H663.4 L673.4,124 H856"/>
+  <path class="d" d="M114,44 V266"/>
+  <path class="w" d="M100,266 H856"/>
+  <path class="w" d="M114.0,262 V270"/>
+  <text class="s" x="114.0" y="286" text-anchor="middle" font-size="12">0.0</text>
+  <path class="w" d="M258.0,262 V270"/>
+  <text class="s" x="258.0" y="286" text-anchor="middle" font-size="12">0.1</text>
+  <path class="w" d="M402.0,262 V270"/>
+  <text class="s" x="402.0" y="286" text-anchor="middle" font-size="12">0.2</text>
+  <path class="w" d="M546.0,262 V270"/>
+  <text class="s" x="546.0" y="286" text-anchor="middle" font-size="12">0.3</text>
+  <path class="w" d="M690.0,262 V270"/>
+  <text class="s" x="690.0" y="286" text-anchor="middle" font-size="12">0.4</text>
+  <path class="w" d="M834.0,262 V270"/>
+  <text class="s" x="834.0" y="286" text-anchor="middle" font-size="12">0.5 ns</text>
+  <text class="t" x="114" y="34" text-anchor="start" font-weight="bold">edge 1: FF1 sends the new data, FF2 captures the old data</text>
+  <text class="pt" x="416.4" y="146" text-anchor="middle">old data, still there</text>
+  <text class="pt" x="762.2" y="146" text-anchor="middle">new data</text>
+  <path class="d" d="M668.4,158 V210"/>
+  <path class="d" d="M174.48000000000002,170 V210"/>
+  <path class="ok" d="M174.48000000000002,190 H668.4" marker-start="url(#k)" marker-end="url(#k)"/><text class="okt" x="421.44" y="210" text-anchor="middle" font-weight="bold">hold slack 0.344 ns</text>
+  <text class="badt" x="176.48000000000002" y="226" text-anchor="start" font-weight="bold">required 0.042</text>
+  <text class="pt" x="668.4" y="226" text-anchor="middle" font-weight="bold">arrival 0.385</text>
+  <text class="badt" x="176.48000000000002" y="244" text-anchor="start" font-size="13">red zone: hold time + uncertainty</text>
+</svg>

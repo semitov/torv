@@ -14,15 +14,14 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 |---|---|---|---|
 | Cell area (µm²) | | | |
 | Cells | | | |
-| Setup WS slow / TNS / violations | | | |
-| Setup WS typ / TNS / violations | | | |
-| Setup WS fast / TNS / violations | | | |
-| Hold WS (worst corner) | | | |
+| Setup WS slow / TNS (ns) | | | |
+| Setup WS typ (ns) | | | |
+| Setup WS fast (ns) | | | |
 
 **Q1. Area against clock period**
 
 - What changes between the three netlists:
-- Why, and which tool used `CLOCK_PERIOD`:
+- Why, and which step used `CLOCK_PERIOD`:
 
 ## Synthesis report
 
@@ -30,35 +29,30 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 
 - Flip-flops, and their share of the cell area:
 - Flip-flops in the register file, and why not 32 × 32:
-- Why there are so many `sg13g2_tiehi` cells:
 
 ## The worst path (10 ns, slow corner)
 
 **Q3. Follow the path**
 
-- Startpoint (cell, RTL register, pipeline stage):
-- Endpoint (port, bus, meaning):
-- Number of cells:
+- Startpoint (RTL register, pipeline stage):
+- Endpoint (port, bus):
 
-| Piece of the path | From–to (ns) | Delay (ns) | What it does |
-|-------------------|--------------|------------|--------------|
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+| Piece | Ends at (ns) | Delay (ns) |
+|-------|--------------|------------|
+| Flip-flop, clock to Q | | |
+| Forwarding | | |
+| Adder | | |
+| Address decode | | |
+| Output buffer | | |
 
-- Longest piece, and why it takes long:
-- The slow cell near its end, and why it is slow:
-- In one sentence:
+- Longest piece, and why it is slow:
+- Kind of instruction that calculates its address here:
 
 **Q4. The I/O budget**
 
 - Required time as a sum, and what is left for TORV:
-- First path that ends in a flip-flop (number, slack):
-- Why it can have more logic delay and a better slack:
-- Who decided the 2 ns, and what it stands for:
-- Slack of path 1 with an output delay of 1.0 ns:
-- Output delay at which a reg→reg path becomes the worst one:
+- What the 2 ns stands for, measured or assumed:
+- Slack of path 1 with an output delay of 1 ns:
 
 **Q5. Corners**
 
@@ -66,11 +60,8 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 |---|---|---|---|
 | Worst setup slack (ns) | | | |
 | Worst hold slack (ns) | | | |
-| Arrival time at `s_htrans[1]` (ns) | | | |
 
 - Worst corner for setup and for hold, and why:
-- Why the hold slack does not depend on the period:
-- Worst path at the fast corner, and why it profits less from fast cells (idea is enough):
 
 **Q6. How fast can it go?**
 
@@ -80,7 +71,6 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 | Frequency (MHz) | | | |
 
 - Does it agree with the 8 ns and 6 ns runs?
-- Slow corner, only reg→reg paths (MHz):
 
 ## Experiment
 
@@ -92,10 +82,11 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 | Cell area (µm², and %) | | |
 | Cells | | |
 | Setup WS (ns) | | |
-| Setup TNS (ns) / violations | | |
-| Worst path (start → end) | | |
 
 **Q7. Would you switch TORV to this setting?**
+
+- Was my guess right:
+- What I gain, what I pay, and my decision:
 
 ## Pre-PnR and signoff
 
@@ -108,9 +99,18 @@ Guide: [../lab2_synth.md](../lab2_synth.md).
 | Setup WS typ (ns) | | | |
 | Setup WS fast (ns) | | | |
 
-- Two reasons for the difference:
-- What the timing repair in the flow tells you:
-- Does the chip meet 10 ns, and what slack I would want before a full run:
+- Slack lost at the slow corner, and two reasons:
+- Does the chip meet 10 ns after the full flow:
+
+## Bonus (optional, at most two; delete the rest)
+
+**B1. Constant cells**
+
+**B2. One slow cell**
+
+**B3. Inside the core**
+
+**B4. The fast corner**
 
 ## Notes
 

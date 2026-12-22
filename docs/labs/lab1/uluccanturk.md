@@ -74,4 +74,4 @@ While in bus wait state avoid clearing the data with flush. It can cause incompl
 
 ### Bug 4 (bonus)
 
-Not done.that you would change.
+Not done.
